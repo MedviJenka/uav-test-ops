@@ -63,7 +63,7 @@ A developer can run one command locally or in GitHub Actions to:
 
 | Area | Choice | Reason |
 |---|---|---|
-| Language | Python 3.12 | Strongest fit for the existing automation background, pytest, MAVSDK, and data tooling. |
+| Language | Python 3.14 | Strongest fit for the existing automation background, pytest, MAVSDK, and data tooling. |
 | Test runner | pytest + asyncio | Familiar assertions, fixtures, parallelization, and JUnit output. |
 | UAV interface | MAVSDK-Python | High-level, documented interface to PX4 SITL. |
 | Simulator | PX4 SITL in Docker | Reproducible local and CI execution. |

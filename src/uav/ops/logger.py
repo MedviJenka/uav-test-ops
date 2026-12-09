@@ -1,6 +1,6 @@
 import logfire
 from typing import Any
-from settings import Config, LogLevel
+from uav.settings import Config, LogLevel
 
 
 class Logger:

@@ -7,11 +7,11 @@ services:
       args:
         PX4_VERSION: v1.17.0
     image: uav/px4-sitl:v1.17.0
-    env_file:
-      - .env
     environment:
-      HEADLESS: "0"            # no Gazebo GUI; watch the drone in QGroundControl
-      PX4_TARGET: gz_x500      # e.g. gz_x500, gz_rc_cessna, gz_standard_vtol
+      # 1 = no Gazebo GUI (required in Docker on Windows); watch in QGroundControl.
+      HEADLESS: ${HEADLESS:-1}
+      # gz_x500 | gz_x500_mono_cam | gz_x500_depth | sihsim_quadx (no Gazebo, fast) ...
+      PX4_TARGET: ${PX4_TARGET:-gz_x500}
       # PX4_GZ_WORLD: default
       # PX4_HOME_LAT: "47.397742"
       # PX4_HOME_LON: "8.545594"

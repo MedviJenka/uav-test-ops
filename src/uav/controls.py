@@ -1,14 +1,18 @@
+"""Flight control entry point (work in progress).
+
+Run from the project root:  uv run python -m uav.controls
+"""
+
 import asyncio
-from mavsdk.asyncio import Mavsdk, Configuration, ComponentType
-from mavsdk.plugins.action import ActionError
+
+from uav.connection import connect_autopilot, wait_until_healthy
 
 
-async def main():
-    config = Configuration.create_with_component_type(ComponentType.GROUND_STATION)
-    async with Mavsdk(config) as mavsdk:
-        await mavsdk.add_any_connection("udp://:14540")
-        system = await mavsdk.first_autopilot(timeout_s=10.0)
-        # then use system's action plugin for arm(), takeoff(), land(), ...
+async def main() -> None:
+    async with connect_autopilot() as system:
+        await wait_until_healthy(system)
+        # Next: ActionAsync(system) from mavsdk.asyncio.plugins.action for
+        # set_takeoff_altitude(), arm(), takeoff(), land(); catch ActionError.
 
 
 if __name__ == '__main__':

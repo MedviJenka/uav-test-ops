@@ -1,6 +1,6 @@
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
-from ai.config import AgentConfig
+from uav.ai.config import AgentConfig
 
 
 @CrewBase
@@ -17,6 +17,7 @@ class Temp(AgentConfig):
     @agent
     def reporting_analyst(self) -> Agent:
         return Agent(
+            llm=self.llm,
             config=self.agents_config['reporting_analyst'],
             verbose=True
         )
