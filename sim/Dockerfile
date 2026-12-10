@@ -21,8 +21,9 @@ RUN git clone --depth 1 --branch ${PX4_VERSION} --recursive \
 
 WORKDIR /px4
 
-# Toolchain, Python deps and Gazebo Harmonic.
-RUN bash ./Tools/setup/ubuntu.sh \
+# Toolchain, Python deps and Gazebo Harmonic. --no-nuttx skips the ARM
+# cross-compiler (only needed to build firmware for real flight controllers).
+RUN bash ./Tools/setup/ubuntu.sh --no-nuttx \
  && rm -rf /var/lib/apt/lists/*
 
 # Inside a container "localhost" is the container itself. Let every MAVLink
